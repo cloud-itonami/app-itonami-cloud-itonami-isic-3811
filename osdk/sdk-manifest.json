@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-381-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3811",
+  "ontologySha256": "0421ebc45a9f01236c1d383c1a4db02c0577b17d1dde387817e06d1f70c38fca",
+  "ontologyMetadataSha256": "3b2657ab3dccac26214f5651b9a3eb663ef0ed66214613af5e3a5970cba5286a",
+  "sdkTreeSha256": "c68f0d29cea9ff58d010359bdd880f62f5df9d00e4198f706d2c7c3d46c602a9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4d5a2862ead5529ffee38d13a073cd49796c3e225763849fb75a7384a64d4366"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "100833e5e41f770931cb6bbcb92049bc17dd6303b25bd226fbbe4d73e1c3f989"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "75ccd34d11499474fc6d472052a8513d2e881603664ced4ce4d47101635783bc"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateHazardClassification.ts",
+      "sha256": "34c9d9489886e9452a52b5f63a4001f5586d47b14ee1bee08d2a120ee618e778"
+    },
+    {
+      "path": "sdk/ontology/actions/generateOperatorReport.ts",
+      "sha256": "292e1876e4b0f0f0c580184015b45be336ca00750c4938e22a29b0a0b4abdfd6"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCollectionManifest.ts",
+      "sha256": "02be6494c456aa1ebf17e128913dbe59ddae6d18e963235215a16dd3050d94fc"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleCollectionRoute.ts",
+      "sha256": "d719e38c8224c6c66db3b55596c72bb87d75db3a70a676016fa30a2d1e9aee09"
+    },
+    {
+      "path": "sdk/ontology/actions/submitCollectionRequest.ts",
+      "sha256": "237bc8ef8ed915dd7b85f1a88cea8f179931a946d1f59a08b1749c404f14fb82"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyFacilityPermitCapacity.ts",
+      "sha256": "6bede2c140b7ae2741fe5d385fbeefedf0ec9ef82d28350f56367dd8ec45f659"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "29bc1f29a3e545b498094a0e1bf695a0d451d849c6ed5200fb689c33cf12724a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2545d5bd4ecc2969ff0aa3eb5d0ffd1284811ca86dbc789fb11b77fe4ba48807"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionManifest.ts",
+      "sha256": "363a7ba839e100f84793ae100a172565c7680d025a3e908bc70493b71362be02"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRequest.ts",
+      "sha256": "dfb80f6e2d53f9345eb4f8e2bc51ee4fa7d9744009a60ffa461a97124bcfc5fe"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRoute.ts",
+      "sha256": "dcffc290337b6cbc657bf81dfacea06001cf1d14fc86b682d6b98a70f0e20b63"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityPermit.ts",
+      "sha256": "dd2e31fe097b6977602fab991278ef2ea9b5aacb349da76e8d15a89c04fc5f6c"
+    },
+    {
+      "path": "sdk/ontology/objects/HazardClassificationRecord.ts",
+      "sha256": "4c1c8a58611998542d34dcf76d4bb154a1603731a2a5c0083fd2e65510dd3be0"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorReport.ts",
+      "sha256": "8b27fa3685c520faf51e8172cba39a680a8c921510bb2217bf20273017cf9530"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3811
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nonhazardouswastecollection.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3811")
+  (:iri-base "https://itonami.cloud/ns/non-hazardous-waste-collection#")
+
+  (class :non-hazardous-waste-collection/CollectionRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/requestId)
+    (:required [:non-hazardous-waste-collection/requestId :non-hazardous-waste-collection/submittedAt :non-hazardous-waste-collection/wasteVolumeEstimate :non-hazardous-waste-collection/wasteCategoryCode :non-hazardous-waste-collection/isHazardous :non-hazardous-waste-collection/pickupAddress :non-hazardous-waste-collection/status])
+    (:invariant "Every CollectionRequest must have a corresponding HazardClassificationRecord with classificationResult equal to 'non-hazardous' before a Col")
+    (:meaning "Governor policy invariant"))
+
+  (class :non-hazardous-waste-collection/CollectionManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/manifestId)
+    (:required [:non-hazardous-waste-collection/manifestId :non-hazardous-waste-collection/collectedAt :non-hazardous-waste-collection/actualWeightKg :non-hazardous-waste-collection/routeId :non-hazardous-waste-collection/verifiedByOperator :non-hazardous-waste-collection/notes :non-hazardous-waste-collection/requestId])
+    (:invariant "The sum of actualWeightKg across all CollectionManifests linked to a FacilityPermit within any 24-hour window must not exceed dailyCapacityT")
+    (:meaning "Facility governance invariant"))
+
+  (class :non-hazardous-waste-collection/FacilityPermit
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/permitId)
+    (:required [:non-hazardous-waste-collection/permitId :non-hazardous-waste-collection/facilityName :non-hazardous-waste-collection/dailyCapacityTons :non-hazardous-waste-collection/permittedCategories :non-hazardous-waste-collection/validFrom :non-hazardous-waste-collection/validUntil :non-hazardous-waste-collection/isActive :non-hazardous-waste-collection/routeId])
+    (:invariant "Every CollectionManifest must be linked to exactly one CollectionRoute and must have verifiedByOperator set to true before the manifest is c")
+    (:meaning "Audit ledger invariant"))
+
+  (class :non-hazardous-waste-collection/CollectionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/routeId)
+    (:required [:non-hazardous-waste-collection/routeId :non-hazardous-waste-collection/plannedAt :non-hazardous-waste-collection/estimatedDurationMinutes :non-hazardous-waste-collection/assignedVehicleId :non-hazardous-waste-collection/stopCount :non-hazardous-waste-collection/status :non-hazardous-waste-collection/manifestId])
+    (:invariant "An OperatorReport's totalCollections must equal the count of CollectionManifests with collectedAt falling within the report's periodStart to")
+    (:meaning "Reporting invariant"))
+
+  (class :non-hazardous-waste-collection/OperatorReport
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/reportId)
+    (:required [:non-hazardous-waste-collection/reportId :non-hazardous-waste-collection/generatedAt :non-hazardous-waste-collection/periodStart :non-hazardous-waste-collection/periodEnd :non-hazardous-waste-collection/totalCollections :non-hazardous-waste-collection/totalVolumeCubicMeters :non-hazardous-waste-collection/complianceScore :non-hazardous-waste-collection/permitId])
+    (:invariant "A CollectionRequest's status field may only transition forward through the sequence pending → scheduled → dispatched → completed, or backwar")
+    (:meaning "State machine invariant"))
+
+  (class :non-hazardous-waste-collection/HazardClassificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:non-hazardous-waste-collection/DomainGovernedArtifact])
+    (:primary-key :non-hazardous-waste-collection/classificationId)
+    (:required [:non-hazardous-waste-collection/classificationId :non-hazardous-waste-collection/evaluatedAt :non-hazardous-waste-collection/inputCategoryCode :non-hazardous-waste-collection/classificationResult :non-hazardous-waste-collection/governorCheckPassed :non-hazardous-waste-collection/evaluatorId :non-hazardous-waste-collection/requestId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record of hazard classification decisions made during the intake and governance pipeline."))
+
+  (relation :non-hazardous-waste-collection/requestHasManifest
+    (:from :non-hazardous-waste-collection/CollectionRequest)
+    (:to :non-hazardous-waste-collection/CollectionManifest)
+    (:foreign-key :non-hazardous-waste-collection/requestId))
+
+  (relation :non-hazardous-waste-collection/manifestAssignedToRoute
+    (:from :non-hazardous-waste-collection/CollectionManifest)
+    (:to :non-hazardous-waste-collection/CollectionRoute)
+    (:foreign-key :non-hazardous-waste-collection/manifestId))
+
+  (relation :non-hazardous-waste-collection/routeServesFacility
+    (:from :non-hazardous-waste-collection/CollectionRoute)
+    (:to :non-hazardous-waste-collection/FacilityPermit)
+    (:foreign-key :non-hazardous-waste-collection/routeId))
+
+  (relation :non-hazardous-waste-collection/requestEvaluatedForHazard
+    (:from :non-hazardous-waste-collection/CollectionRequest)
+    (:to :non-hazardous-waste-collection/HazardClassificationRecord)
+    (:foreign-key :non-hazardous-waste-collection/requestId))
+
+  (relation :non-hazardous-waste-collection/facilityCoveredByReport
+    (:from :non-hazardous-waste-collection/FacilityPermit)
+    (:to :non-hazardous-waste-collection/OperatorReport)
+    (:foreign-key :non-hazardous-waste-collection/permitId))
+
+  (action :non-hazardous-waste-collection/submit-collection-request
+    (:target :non-hazardous-waste-collection/CollectionRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new non-hazardous waste collection request and triggers the intake-to-govern pipeline."))
+
+  (action :non-hazardous-waste-collection/schedule-collection-route
+    (:target :non-hazardous-waste-collection/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Plans a collection route by assigning vehicles and stops based on pending collection requests."))
+
+  (action :non-hazardous-waste-collection/record-collection-manifest
+    (:target :non-hazardous-waste-collection/CollectionManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed collection event with weight, route, and operator verification data."))
+
+  (action :non-hazardous-waste-collection/evaluate-hazard-classification
+    (:target :non-hazardous-waste-collection/HazardClassificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the hazard-misclassification-gate governor check against a collection request's waste category."))
+
+  (action :non-hazardous-waste-collection/generate-operator-report
+    (:target :non-hazardous-waste-collection/OperatorReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compiles operational metrics and compliance scores into a period report for a facility or fleet."))
+
+  (action :non-hazardous-waste-collection/verify-facility-permit-capacity
+    (:target :non-hazardous-waste-collection/FacilityPermit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether a facility's remaining daily intake capacity can accept a proposed collection volume."))
+
+)
