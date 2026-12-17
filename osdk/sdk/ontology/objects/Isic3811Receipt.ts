@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FacilityPermit } from './FacilityPermit.js';
+import type { Isic3811SchemeEntry } from './Isic3811SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorReport {
+export namespace Isic3811Receipt {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'periodEnd'
-    | 'periodStart'
-    | 'permitId'
-    | 'reportId'
-    | 'totalCollections'
-    | 'totalVolumeCubicMeters'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveredFacilities: $SingleLinkAccessor<FacilityPermit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3811SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,51 +64,45 @@ export namespace OperatorReport {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeriodEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly periodEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeriodStart'
+     *   display name: 'ReceiptId'
      */
-    readonly periodStart: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PermitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly permitId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RootCid'
      */
-    readonly reportId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCollections'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalCollections: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalVolumeCubicMeters'
+     *   display name: 'StorageBackend'
      */
-    readonly totalVolumeCubicMeters: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace OperatorReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorReport, OperatorReport.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3811Receipt, Isic3811Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorReport.Props = keyof OperatorReport.Props,
-  > = $Osdk.Instance<OperatorReport, OPTIONS, K>;
+    K extends keyof Isic3811Receipt.Props = keyof Isic3811Receipt.Props,
+  > = $Osdk.Instance<Isic3811Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorReport.Props = keyof OperatorReport.Props,
+    K extends keyof Isic3811Receipt.Props = keyof Isic3811Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorReport extends $ObjectTypeDefinition {
+export interface Isic3811Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorReport';
-  primaryKeyApiName: 'reportId';
+  apiName: 'Isic3811Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorReport.ObjectSet;
-    props: OperatorReport.Props;
-    linksType: OperatorReport.Links;
-    strictProps: OperatorReport.StrictProps;
-    requiredProps: 'reportId';
-    apiName: 'OperatorReport';
-    description: 'A generated report summarizing collection operations, volumes, and compliance metrics for a reporting period.';
-    displayName: 'Operator Report';
+    objectSet: Isic3811Receipt.ObjectSet;
+    props: Isic3811Receipt.Props;
+    linksType: Isic3811Receipt.Links;
+    strictProps: Isic3811Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3811Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3811.';
+    displayName: 'ISIC-3811 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,24 @@ export interface OperatorReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredFacilities: $ObjectMetadata.Link<FacilityPermit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3811SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,51 +199,45 @@ export interface OperatorReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeriodEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      periodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeriodStart'
+       *   display name: 'ReceiptId'
        */
-      periodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      permitId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RootCid'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCollections'
+       *   display name: 'SchemeEntryId'
        */
-      totalCollections: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalVolumeCubicMeters'
+       *   display name: 'StorageBackend'
        */
-      totalVolumeCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface OperatorReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorReport';
+    rid: 'ri.Isic3811Receipt';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorReport = {
+export const Isic3811Receipt = {
   type: 'object',
-  apiName: 'OperatorReport',
+  apiName: 'Isic3811Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorReport',
+    rid: 'ri.Isic3811Receipt',
   },
-} satisfies OperatorReport & { internalDoNotUseMetadata: { rid: string } } as OperatorReport;
+} satisfies Isic3811Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3811Receipt;
