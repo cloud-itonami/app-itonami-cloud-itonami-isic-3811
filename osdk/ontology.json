@@ -3059,7 +3059,7 @@
           "displayMetadata": {
             "displayName": "Validation Digest",
             "visibility": "NORMAL",
-            "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
+            "description": "SHA-256 of the last VALIDATE_ONLY result."
           },
           "type": {
             "type": "string",
@@ -3089,7 +3089,7 @@
           "displayMetadata": {
             "displayName": "Execution Mode",
             "visibility": "NORMAL",
-            "description": "Palantir OSDK governed execution mode."
+            "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE."
           },
           "type": {
             "type": "string",
@@ -3119,7 +3119,7 @@
           "displayMetadata": {
             "displayName": "Egress Permitted",
             "visibility": "NORMAL",
-            "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
+            "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off)."
           },
           "type": {
             "type": "boolean",
@@ -3145,7 +3145,7 @@
           "displayMetadata": {
             "displayName": "Governance Status",
             "visibility": "NORMAL",
-            "description": "Fail-closed OSDK governance state."
+            "description": "Governance status label of the artifact."
           },
           "type": {
             "type": "string",
@@ -3176,7 +3176,7 @@
           "apiName": "DomainGovernedArtifact",
           "displayMetadata": {
             "displayName": "DomainGovernedArtifact",
-            "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-3811 under ADR-2608130100 and ADR-0093.",
+            "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
             "icon": {
               "type": "blueprint",
               "blueprint": {
@@ -3200,7 +3200,7 @@
                 "displayMetadata": {
                   "displayName": "Validation Digest",
                   "visibility": "NORMAL",
-                  "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
+                  "description": "SHA-256 of the last VALIDATE_ONLY result."
                 },
                 "type": {
                   "type": "string",
@@ -3231,7 +3231,7 @@
                 "displayMetadata": {
                   "displayName": "Execution Mode",
                   "visibility": "NORMAL",
-                  "description": "Palantir OSDK governed execution mode."
+                  "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE."
                 },
                 "type": {
                   "type": "string",
@@ -3262,7 +3262,7 @@
                 "displayMetadata": {
                   "displayName": "Egress Permitted",
                   "visibility": "NORMAL",
-                  "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
+                  "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off)."
                 },
                 "type": {
                   "type": "boolean",
@@ -3289,7 +3289,7 @@
                 "displayMetadata": {
                   "displayName": "Governance Status",
                   "visibility": "NORMAL",
-                  "description": "Fail-closed OSDK governance state."
+                  "description": "Governance status label of the artifact."
                 },
                 "type": {
                   "type": "string",
@@ -3324,7 +3324,7 @@
                   "displayMetadata": {
                     "displayName": "Validation Digest",
                     "visibility": "NORMAL",
-                    "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE."
+                    "description": "SHA-256 of the last VALIDATE_ONLY result."
                   },
                   "type": {
                     "type": "string",
@@ -3358,7 +3358,7 @@
                   "displayMetadata": {
                     "displayName": "Execution Mode",
                     "visibility": "NORMAL",
-                    "description": "Palantir OSDK governed execution mode."
+                    "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE."
                   },
                   "type": {
                     "type": "string",
@@ -3392,7 +3392,7 @@
                   "displayMetadata": {
                     "displayName": "Egress Permitted",
                     "visibility": "NORMAL",
-                    "description": "Green-Cross ADR-2608130100 egress posture (false by default)."
+                    "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off)."
                   },
                   "type": {
                     "type": "boolean",
@@ -3422,7 +3422,7 @@
                   "displayMetadata": {
                     "displayName": "Governance Status",
                     "visibility": "NORMAL",
-                    "description": "Fail-closed OSDK governance state."
+                    "description": "Governance status label of the artifact."
                   },
                   "type": {
                     "type": "string",
