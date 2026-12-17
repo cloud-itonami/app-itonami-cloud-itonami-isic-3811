@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionManifest } from './CollectionManifest.js';
-import type { FacilityPermit } from './FacilityPermit.js';
+import type { Isic3811ConceptNode } from './Isic3811ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CollectionRoute {
+export namespace Isic3811CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedVehicleId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'plannedAt'
-    | 'routeId'
-    | 'status'
-    | 'stopCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly facilities: FacilityPermit.ObjectSet;
-    readonly manifestEntries: $SingleLinkAccessor<CollectionManifest>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3811ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedVehicleId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedVehicleId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMinutes'
+     *   display name: 'EgressPermitted'
      */
-    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'MappingRelation'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StopCount'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly stopCount: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CollectionRoute {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CollectionRoute, CollectionRoute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3811CrosswalkEdge, Isic3811CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CollectionRoute.Props = keyof CollectionRoute.Props,
-  > = $Osdk.Instance<CollectionRoute, OPTIONS, K>;
+    K extends keyof Isic3811CrosswalkEdge.Props = keyof Isic3811CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3811CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CollectionRoute.Props = keyof CollectionRoute.Props,
+    K extends keyof Isic3811CrosswalkEdge.Props = keyof Isic3811CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CollectionRoute extends $ObjectTypeDefinition {
+export interface Isic3811CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CollectionRoute';
-  primaryKeyApiName: 'routeId';
+  apiName: 'Isic3811CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CollectionRoute.ObjectSet;
-    props: CollectionRoute.Props;
-    linksType: CollectionRoute.Links;
-    strictProps: CollectionRoute.StrictProps;
-    requiredProps: 'routeId';
-    apiName: 'CollectionRoute';
-    description: 'A planned or executed route for collecting non-hazardous waste from multiple pickup points.';
-    displayName: 'Collection Route';
+    objectSet: Isic3811CrosswalkEdge.ObjectSet;
+    props: Isic3811CrosswalkEdge.Props;
+    linksType: Isic3811CrosswalkEdge.Links;
+    strictProps: Isic3811CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3811CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3811 concepts to external registries.';
+    displayName: 'ISIC-3811 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facilities: $ObjectMetadata.Link<FacilityPermit, true>;
-      manifestEntries: $ObjectMetadata.Link<CollectionManifest, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3811ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedVehicleId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedVehicleId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMinutes'
+       *   display name: 'EgressPermitted'
        */
-      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'MappingRelation'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StopCount'
+       *   display name: 'TargetSchemeCode'
        */
-      stopCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CollectionRoute';
+    rid: 'ri.Isic3811CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CollectionRoute = {
+export const Isic3811CrosswalkEdge = {
   type: 'object',
-  apiName: 'CollectionRoute',
+  apiName: 'Isic3811CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CollectionRoute',
+    rid: 'ri.Isic3811CrosswalkEdge',
   },
-} satisfies CollectionRoute & { internalDoNotUseMetadata: { rid: string } } as CollectionRoute;
+} satisfies Isic3811CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3811CrosswalkEdge;
